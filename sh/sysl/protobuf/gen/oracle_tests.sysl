@@ -325,8 +325,8 @@ val CORPUS_MAIN: string = """
         o.kinds.push(OuterKind.Unrecognized(42))
         o.status = Status.Ok
         val bytes = o.to_bytes()
-        print(hex(bytes))
-        print(Outer.decode(bytes.view()) == Ok(o))
+        println(hex(bytes))
+        println(Outer.decode(bytes.view()) == Ok(o))
 
         val chunks: Buf[Buf[u8]] = buf()
         val chunk: Buf[u8] = buf()
@@ -344,8 +344,8 @@ val CORPUS_MAIN: string = """
         tree.named.push(TreeNamedEntry("b", Tree("c", buf(), buf())))
         u.tree = Some(tree)
         val ub = u.to_bytes()
-        print(hex(ub))
-        print(User.decode(ub.view()) == Ok(u))
+        println(hex(ub))
+        println(User.decode(ub.view()) == Ok(u))
     """
 
 val OUTER_TEXT: string = """
@@ -376,7 +376,7 @@ generated_code_runs()
     need_protoc()
     val here = sysl.fs.current_dir().unwrap()
     val dir = scratch("program")
-    write_text(f"$dir/package.hocon", s"package {\n  name = \"probe\"\n  version = \"0.0.1\"\n}\n\ndependencies {\n  protobuf { path = \"$here\" }\n}\n").unwrap()
+    write_text(f"$dir/sysl.hocon", s"package {\n  name = \"probe\"\n  version = \"0.0.1\"\n}\n\ndependencies {\n  protobuf { path = \"$here\" }\n}\n").unwrap()
     val made = run_cli(["-I", "testdata", "--out", dir, "corpus/base.proto", "corpus/relay.proto", "corpus/nested.proto",
                         "corpus/user.proto"])
     if made.status != 0 then panic(f"protoc-sysl failed:\n${made.text}")

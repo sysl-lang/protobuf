@@ -6,7 +6,7 @@
 // This is the block a consumer writes to reach it:
 //
 //     dependencies {
-//       protobuf { git = "github.com/sysl-lang/protobuf", version = "0.1.4" }
+//       protobuf { git = "github.com/sysl-lang/protobuf", version = "0.1.5" }
 //     }
 //
 // **The runtime needs no operating system and no heap to encode**: a message is written into a slice
@@ -16,8 +16,8 @@
 
 package {
   name    = "protobuf"
-  version = "0.1.4"
-  sysl    = "0.9.0"
+  version = "0.1.5"
+  sysl    = "0.19.0"
 }
 
 dependencies {

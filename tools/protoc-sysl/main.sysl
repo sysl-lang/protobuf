@@ -6,5 +6,5 @@ import sh.sysl.protobuf.gen.run_cli
 
 main(args: []string)
     val outcome = run_cli(args[1..])
-    if outcome.text != "" then print(outcome.text)
+    if outcome.text != "" then println(outcome.text)
     exit(outcome.status)
